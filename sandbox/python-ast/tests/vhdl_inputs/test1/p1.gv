@@ -3,7 +3,7 @@ digraph G {
   node [fontname="Courier"]
   n0 [label="Block"];
   n0 -> n0_0;
-  n0_0 [label="Assignment"];
+  n0_0 [label="Function Output"];
   n0_0 -> n0_0_lhs;
   n0_0_lhs [shape=box,label="signal: f"];
   n0_0 -> n0_0_rhs;

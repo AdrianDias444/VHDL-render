@@ -1,1 +1,1 @@
-f = a0 * ((a1 * a2 * a3) + not a4)
+f = a0 and ((a1 and a2 and a3) or not a4)

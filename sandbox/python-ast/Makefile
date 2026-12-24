@@ -24,4 +24,4 @@ test2:
 	
 test3:
 	./parse < tests/vhdl_inputs/test3/p3.py > tests/vhdl_inputs/test3/p3.gv
-	dot -Tpng -o tests/vhdl_inputs/test3/p3.png tests/vhdl_inputs/test1/p3.gv
+	dot -Tpng -o tests/vhdl_inputs/test3/p3.png tests/vhdl_inputs/test3/p3.gv
