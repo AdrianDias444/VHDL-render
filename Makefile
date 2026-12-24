@@ -16,26 +16,6 @@ SOURCES = src/lib/get_next_line/get_next_line.c \
 		src/lib/str/ft_strlen.c \
 		src/lib/str/ft_substr.c \
 		\
-		src/parser/parser_btree/allocs/alloc_btree.c \
-		src/parser/parser_btree/allocs/alloc_node.c \
-		src/parser/parser_btree/allocs/alloc_queue.c \
-		\
-		src/parser/parser_btree/btree_traversal/bfs.c \
-		\
-		src/parser/parser_btree/utils/node_dup.c \
-		src/parser/parser_btree/utils/node_list_dup.c \
-		src/parser/parser_btree/utils/queue_add_childs.c \
-		src/parser/parser_btree/utils/queue_dup.c \
-		src/parser/parser_btree/utils/queue_last_node.c \
-		src/parser/parser_btree/utils/queue_pop.c \
-		src/parser/parser_btree/utils/queue_push_back.c \
-		\
-		src/parser/parser_btree/utils/queue_size.c \
-		\
-		src/parser/parser_btree/create_btree.c \
-		\
-		src/parser/count_gates.c \
-		\
 		src/graphics/gates/allocs/alloc_and2.c \
 		src/graphics/gates/allocs/alloc_logic_node.c \
 		\
