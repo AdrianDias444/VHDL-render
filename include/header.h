@@ -7,7 +7,6 @@
 
 
 #include "../src/lib/lib.h"
-#include "../src/parser/parser.h"
 #include "../src/graphics/graphics.h"
 #include "../src/utils/utils.h"
 

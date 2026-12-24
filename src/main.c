@@ -4,6 +4,8 @@
 int main(int argc, char** argv)
 {
     InitWindow(1280, 720, "VHDL Render");
+	if(!argv[1])
+		endProgramNoArgs();
     t_gates* gate_manager = parser_file(argv[1]);
 
 

@@ -7,6 +7,7 @@
 //----------------
 // end_program
 void endProgram();
+void endProgramNoArgs();
 
 
 #endif
