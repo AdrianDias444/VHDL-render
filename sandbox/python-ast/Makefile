@@ -15,8 +15,8 @@ clean:
 test: parse test1 test2 test3
 
 test1:
-	./parse < tests/vhdl_inputs/p1.py > tests/vhdl_inputs/p1.gv
-	dot -Tpng -o tests/vhdl_inputs/p1.png tests/vhdl_inputs/p1.gv
+	./parse < tests/vhdl_inputs/test1/p1.py > tests/vhdl_inputs/test1/p1.gv
+	dot -Tpng -o tests/vhdl_inputs/test1/p1.png tests/vhdl_inputs/test1/p1.gv
 test2:
 	./parse < ./tests/example_input/p2.py > p2.gv
 	diff ./tests/example_output/p2.gv p2.gv

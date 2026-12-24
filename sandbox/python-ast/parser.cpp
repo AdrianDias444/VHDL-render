@@ -1740,7 +1740,13 @@ yyreduce:
 
   case 14: /* negated_expression: NOT primary_expression  */
 #line 156 "parser.y"
-                                           { }
+	{
+      Node *n = create_node("NOT");
+      n->category = "Expression";
+      n->children.push_back((yyvsp[-2].node));
+      n->children.push_back((yyvsp[0].node));
+      (yyval.node) = n;
+    }
 #line 1745 "parser.cpp"
     break;
 
