@@ -141,7 +141,7 @@ void print_node(Node *n, std::string prefix, int lineno) {
       // print prefix
       std::cout << prefix << ";" << std::endl;
       // print label
-      std::cout << "  " << prefix << " [label=\"Assignment\"];" << std::endl;
+      std::cout << "  " << prefix << " [label=\"Function Output\"];" << std::endl;
       int num = 0;
       for (Node *child: (*n).children) {
         // print transition

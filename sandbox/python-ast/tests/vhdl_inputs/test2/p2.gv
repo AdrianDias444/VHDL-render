@@ -1,0 +1,39 @@
+digraph G {
+  graph [center=1]
+  node [fontname="Courier"]
+  n0 [label="Block"];
+  n0 -> n0_0;
+  n0_0 [label="Function Output"];
+  n0_0 -> n0_0_lhs;
+  n0_0_lhs [shape=box,label="signal: f"];
+  n0_0 -> n0_0_rhs;
+  n0_0_rhs [label="OR"];
+  n0_0_rhs -> n0_0_rhs_lhs;
+  n0_0_rhs_lhs [label="OR"];
+  n0_0_rhs_lhs -> n0_0_rhs_lhs_lhs;
+  n0_0_rhs_lhs_lhs [label="AND"];
+  n0_0_rhs_lhs_lhs -> n0_0_rhs_lhs_lhs_lhs;
+  n0_0_rhs_lhs_lhs_lhs [label="OR"];
+  n0_0_rhs_lhs_lhs_lhs -> n0_0_rhs_lhs_lhs_lhs_lhs;
+  n0_0_rhs_lhs_lhs_lhs_lhs [shape=box,label="signal: a0"];
+  n0_0_rhs_lhs_lhs_lhs -> n0_0_rhs_lhs_lhs_lhs_rhs;
+  n0_0_rhs_lhs_lhs_lhs_rhs [shape=box,label="signal: a1"];
+  n0_0_rhs_lhs_lhs -> n0_0_rhs_lhs_lhs_rhs;
+  n0_0_rhs_lhs_lhs_rhs [shape=box,label="signal: a2"];
+  n0_0_rhs_lhs -> n0_0_rhs_lhs_rhs;
+  n0_0_rhs_lhs_rhs [shape=box,label="signal: a3"];
+  n0_0_rhs -> n0_0_rhs_rhs;
+  n0_0_rhs_rhs [label="AND"];
+  n0_0_rhs_rhs -> n0_0_rhs_rhs_lhs;
+  n0_0_rhs_rhs_lhs [shape=box,label="signal: a4"];
+  n0_0_rhs_rhs -> n0_0_rhs_rhs_rhs;
+  n0_0_rhs_rhs_rhs [label="AND"];
+  n0_0_rhs_rhs_rhs -> n0_0_rhs_rhs_rhs_lhs;
+  n0_0_rhs_rhs_rhs_lhs [shape=box,label="signal: a5"];
+  n0_0_rhs_rhs_rhs -> n0_0_rhs_rhs_rhs_rhs;
+  n0_0_rhs_rhs_rhs_rhs [label="OR"];
+  n0_0_rhs_rhs_rhs_rhs -> n0_0_rhs_rhs_rhs_rhs_lhs;
+  n0_0_rhs_rhs_rhs_rhs_lhs [shape=box,label="signal: a6"];
+  n0_0_rhs_rhs_rhs_rhs -> n0_0_rhs_rhs_rhs_rhs_rhs;
+  n0_0_rhs_rhs_rhs_rhs_rhs [shape=box,label="signal: a7"];
+}

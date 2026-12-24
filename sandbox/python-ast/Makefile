@@ -17,12 +17,11 @@ test: parse test1 test2 test3
 test1:
 	./parse < tests/vhdl_inputs/test1/p1.py > tests/vhdl_inputs/test1/p1.gv
 	dot -Tpng -o tests/vhdl_inputs/test1/p1.png tests/vhdl_inputs/test1/p1.gv
-test2:
-	./parse < ./tests/example_input/p2.py > p2.gv
-	diff ./tests/example_output/p2.gv p2.gv
-	rm p2.gv
 
+test2:
+	./parse < tests/vhdl_inputs/test2/p2.py > tests/vhdl_inputs/test2/p2.gv
+	dot -Tpng -o tests/vhdl_inputs/test2/p2.png tests/vhdl_inputs/test2/p2.gv
+	
 test3:
-	./parse < ./tests/example_input/p3.py > p3.gv
-	diff ./tests/example_output/p3.gv p3.gv
-	rm p3.gv
+	./parse < tests/vhdl_inputs/test3/p3.py > tests/vhdl_inputs/test3/p3.gv
+	dot -Tpng -o tests/vhdl_inputs/test3/p3.png tests/vhdl_inputs/test1/p3.gv

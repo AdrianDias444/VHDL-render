@@ -1882,7 +1882,7 @@ yyreduce:
 #line 1877 "parser.cpp"
     break;
 
-  case 27: /* assign_statement: IDENTIFIER ASSIGN expression NEWLINE  */
+  case 27: /* assign_statement: IDENTIFIER ASSIAssignmentGN expression NEWLINE  */
 #line 247 "parser.y"
                                          {
       Node *n = create_node("Assignment");
