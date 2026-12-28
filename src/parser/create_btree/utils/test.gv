@@ -1,0 +1,24 @@
+digraph G {
+digraph G {
+ter=1]
+ ter=1]
+fontname="Courier"]
+ fontname='Courier']
+
+ 
+n0 -> n0_0;
+ n0 -> n0_0;
+="Function Output"];
+ ='Function Output'];
+n0_0_lhs [shape=box,label="signal: f"];
+ n0_0_lhs [shape=box,label='signal: f'];
+"];
+'];
+_0_rhs -> n0_0_rhs_lhs;
+_0_rhs -> n0_0_rhs_lhs;
+x,label="signal: a1"];
+ x,label='signal: a1'];
+hs;
+ hs;
+0_rhs_rhs [shape=box,label="signal: a3"];
+0_rhs_rhs [shape=box,label='signal: a3'];
