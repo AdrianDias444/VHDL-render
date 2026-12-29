@@ -23,7 +23,7 @@ static int	ft_int_len(int n)
 	return (len);
 }
 
-char	*ft_itoa(int n)
+char*	ft_itoa(int n)
 {
 	char	*str;
 	int		space;

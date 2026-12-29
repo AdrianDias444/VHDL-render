@@ -76,7 +76,7 @@ static char	**ft_splitcpy(char const *s, char c, char **str)
 	return (str);
 }
 
-char	**ft_split(char const *s, char c)
+char**	ft_split(char const *s, char c)
 {
 	char	**str;
 	size_t	word_count;
