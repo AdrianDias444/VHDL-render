@@ -13,3 +13,4 @@ digraph G {
   n0_0_rhs -> n0_0_rhs_rhs;
   n0_0_rhs_rhs [shape=box,label="signal: a3"];
 }
+

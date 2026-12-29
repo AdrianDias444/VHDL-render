@@ -20,6 +20,10 @@ char	*ft_strdup(const char *s);
 int     ft_strcmp(const char* s1, const char* s2);
 char	*ft_itoa(int n);
 char    *ft_remove_newline(char* str);
+char*	ft_strchr(const char *s, int c);
+char* ft_word_in_str(char* str, char* word)
+
+
 
 
 char	*get_next_line(int fd);
