@@ -1,6 +1,4 @@
-//#include "../lib.h"
-
-#include "test.h"
+#include "../lib.h"
 
 size_t	ft_strlen(const char *s)
 {
