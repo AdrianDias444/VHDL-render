@@ -21,7 +21,7 @@ t_function_node*	create_function_node(t_btree* btree)
 	return(node);
 }
 
-t_btree_node* create_gate_node()
+t_btree_node* create_gate_node(char* line)
 {
 	t_btree_node* node;
 
@@ -29,8 +29,12 @@ t_btree_node* create_gate_node()
 	if(!node)
 		return(NULL);
 
-	node->type = "gate";
-	
+	if(ft_word_in_str(line, "AND"))
+		node->type = "AND";
+	if(ft_word_in_str(line, "OR"))
+		node->type = "OR";
+	if(ft_word_in_str(line, "NOT"))
+		node->type = "NOT";
 
 	return (node);
 }
@@ -59,28 +63,29 @@ t_btree_node*	next_node(int fd)
 		{
 			if(ft_word_in_str(line, "signal"))
 				return(create_signal_node());
-			return(create_gate_node());
+			return(create_gate_node(line));
 		}
 		line = get_next_line(fd);
 	}
 	return(NULL);
 }
 
-
-t_btree* mount(t_btree* btree, t_btree_node* current_node)
+t_btree* mount(t_btree* btree, t_btree_node* current_node, int fd)
 {
 	t_btree_node* next_node;
 
-	next_node = next_node();
+	next_node = next_node(fd);
 	if(ft_strcmp(next_node->type, "gate") == 0)
 	{
 		current_node->left = next_node;
-		mount(btree, next_node());
+		mount(btree, next_node(fd));
 	}
-	current_node->right = next_node();
+	current_node->right = next_node(fd);
+
+	return(btree);
 }
 
-t_btree_node* create_btree(char* file)
+t_btree* create_btree(int fd)
 {
 	t_btree* btree = alloc_btree();
 	
@@ -88,30 +93,20 @@ t_btree_node* create_btree(char* file)
 	t_btree_node* current_node;
 	t_btree_node* next_node;
 
-	int fd = open(file, O_RDONLY);
-
 	line = get_next_line(fd);
 	while(line)
 	{
 		// Output function like: f
 		if(ft_word_in_str(line, "signal: f"))
 		{
-			function_node = create_function_node();
+			function_node = create_function_node(btree);
 			break;
 		}
 		line = get_next_line(fd);
 	}
 	current_node = next_node(fd);
 	function_node -> output = current_node;
-	while(1)
-	{
-		next_node = next_node();
-		if(next_node -> type = "gate")
-		{
+	mount(btree, current_node, fd);
 
-		}
-		next_node()
-	}
-
-	
+	return(btree);
 }
