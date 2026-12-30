@@ -12,8 +12,8 @@
 typedef struct s_btree_node
 {
 	char*					type;
-	struct s_btree_node*	left_node;
-	struct s_btree_node*	right_node;
+	struct s_btree_node*	left;
+	struct s_btree_node*	right;
 } t_btree_node;
 
 
@@ -21,7 +21,7 @@ typedef struct s_btree_node
 typedef struct s_function_node
 {
 	char*					type;
-	struct	t_btree_node*	output;
+	t_btree_node*	output;
 } t_function_node;
 
 
@@ -40,19 +40,13 @@ t_btree_node* alloc_node();
 
 
 // utils
-void print_btree(t_btree* btree)
+void print_btree(t_btree* btree);
 
 
 // Main function of create_btree folder
 t_btree* create_btree(int fd);
 //--------------------------------------
 
-void parser();
+void parser(int fd);
 
-
-
-
-
-
-
-#endif PARSER_H
+#endif

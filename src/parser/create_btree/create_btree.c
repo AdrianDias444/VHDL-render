@@ -72,13 +72,13 @@ t_btree_node*	next_node(int fd)
 
 t_btree* mount(t_btree* btree, t_btree_node* current_node, int fd)
 {
-	t_btree_node* next_node;
+	t_btree_node* next;
 
-	next_node = next_node(fd);
-	if(ft_strcmp(next_node->type, "gate") == 0)
+	next = next_node(fd);
+	if(ft_strcmp(next->type, "gate") == 0)
 	{
-		current_node->left = next_node;
-		mount(btree, next_node(fd));
+		current_node->left = next;
+		mount(btree, next_node(fd), fd);
 	}
 	current_node->right = next_node(fd);
 
@@ -87,11 +87,13 @@ t_btree* mount(t_btree* btree, t_btree_node* current_node, int fd)
 
 t_btree* create_btree(int fd)
 {
+	char* line;
+
 	t_btree* btree = alloc_btree();
 	
 	t_function_node* function_node;
 	t_btree_node* current_node;
-	t_btree_node* next_node;
+	t_btree_node* next;
 
 	line = get_next_line(fd);
 	while(line)

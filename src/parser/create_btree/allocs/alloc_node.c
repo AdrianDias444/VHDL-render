@@ -9,7 +9,7 @@ t_btree_node* alloc_node()
 	if(!new_node)
 		return(NULL);
 	new_node -> type = NULL;
-	new_node -> left_node = NULL;
-	new_node -> right_node = NULL;
+	new_node -> left = NULL;
+	new_node -> right = NULL;
 	return(new_node);
 }
