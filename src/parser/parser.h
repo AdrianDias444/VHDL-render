@@ -41,6 +41,10 @@ t_btree_node* alloc_node();
 
 // utils
 void print_btree(t_btree* btree);
+t_btree_node* btree_deepest_node(t_btree_node* root);
+t_btree_node* btree_search_parent(t_btree_node* root, t_btree_node* child);
+
+
 
 
 // Main function of create_btree folder
