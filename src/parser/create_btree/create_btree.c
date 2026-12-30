@@ -70,20 +70,50 @@ t_btree_node*	next_node(int fd)
 	return(NULL);
 }
 
+
+static t_btree_node* parse(int fd)
+{
+    t_btree_node* n = next_node(fd);
+    if (!n)
+        return NULL;
+
+    if (ft_strcmp(n->type, "signal") == 0)
+        return n;
+
+    if (ft_strcmp(n->type, "NOT") == 0) {
+        n->left  = parse(fd);
+        n->right = NULL;
+        return n;
+    }
+
+	n->left  = parse(fd);
+    n->right = parse(fd);
+    return n;
+}
+
+
 t_btree* mount(t_btree* btree, t_btree_node* current_node, int fd)
 {
-	t_btree_node* next;
+    if (!current_node)
+        return btree;
 
-	next = next_node(fd);
-	if(ft_strcmp(next->type, "gate") == 0)
-	{
-		current_node->left = next;
-		mount(btree, next_node(fd), fd);
-	}
-	current_node->right = next_node(fd);
+    if (ft_strcmp(current_node->type, "signal") == 0)
+        return btree;
+    if (ft_strcmp(current_node->type, "NOT") == 0) {
+        current_node->left  = parse(fd);
+        current_node->right = NULL;
+        return btree;
+    }
 
-	return(btree);
+    if (ft_strcmp(current_node->type, "AND") == 0 ||
+        ft_strcmp(current_node->type, "OR")  == 0) {
+        current_node->left  = parse(fd);
+        current_node->right = parse(fd);
+    }
+    return btree;
 }
+
+
 
 t_btree* create_btree(int fd)
 {
@@ -108,7 +138,9 @@ t_btree* create_btree(int fd)
 	}
 	current_node = next_node(fd);
 	function_node -> output = current_node;
+
 	mount(btree, current_node, fd);
+
 
 	return(btree);
 }

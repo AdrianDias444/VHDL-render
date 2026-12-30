@@ -3,7 +3,7 @@
 
 void print_type(t_btree_node* node)
 {
-	printf("Node type is: %s", node->type);
+	printf("Node type is: %s\n", node->type);
 }
 
 // Preorder traversal
@@ -15,7 +15,7 @@ void btree_apply_prefix(t_btree_node *root, void (*applyf)(t_btree_node *))
     applyf(root);
 
     btree_apply_prefix(root->left, applyf);
-    btree_apply_prefix(root->right, applyf);
+	btree_apply_prefix(root->right, applyf);
 }
 
 
