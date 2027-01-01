@@ -14,6 +14,7 @@ typedef struct s_btree_node
 	char*					type;
 	struct s_btree_node*	left;
 	struct s_btree_node*	right;
+	size_t					level;
 } t_btree_node;
 
 
@@ -42,7 +43,8 @@ t_btree_node* alloc_node();
 // utils
 void print_btree(t_btree* btree);
 t_btree_node* btree_deepest_node(t_btree_node* root);
-t_btree_node* btree_search_parent(t_btree_node* root, t_btree_node* child);
+t_btree_node* btree_first_node(t_btree* btree);
+t_btree_node* btree_search_parent(t_btree_node* current_node, t_btree_node* child);
 
 
 
