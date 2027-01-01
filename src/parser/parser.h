@@ -45,6 +45,7 @@ void print_btree(t_btree* btree);
 t_btree_node* btree_deepest_node(t_btree_node* root);
 t_btree_node* btree_first_node(t_btree* btree);
 t_btree_node* btree_search_parent(t_btree_node* current_node, t_btree_node* child);
+void btree_remove_node(t_btree_node* current_node, t_btree_node* node);
 
 
 
