@@ -1,5 +1,13 @@
 #include "graphics.h"
 
+void find_gates_position(t_btree_node* node)
+{
+	
+}
+
+
+
+
 
 void draw(t_gates* gates)
 {
@@ -9,9 +17,6 @@ void draw(t_gates* gates)
 	t_logic_node* input1;
 	t_logic_node* input2;
 	t_and2*	current_and;
-
-	if(gates->have_gates == 0)
-		return ;
 
 	start.x = 30;
 	start.y = 30;

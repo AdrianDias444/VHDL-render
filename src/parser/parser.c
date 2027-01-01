@@ -6,4 +6,5 @@ void parser(int fd)
 
 	btree = create_btree(fd);
 	print_btree(btree);
+	btree_apply_by_level(btree, btree_fill_level, 0);	
 }
